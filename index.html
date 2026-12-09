@@ -108,6 +108,16 @@ button:hover{background:#087db9}
 #openingMovie .movieWindow{inset:19% 7% 39% 7%;border:15px solid #20292e;border-radius:24px;background:linear-gradient(#719ab4 0 60%,#556b63 61%,#293b35);box-shadow:inset 0 0 45px #0009,0 0 0 5px #657078;overflow:hidden}
 .movieWindow:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30%,#263139 31% 34%,transparent 35% 49%)}
 .heliBench{position:absolute;bottom:20%;width:35%;height:25%;background:linear-gradient(#34454a,#19252a);border:5px solid #11191d;border-radius:12px;box-shadow:0 18px 0 #10171b}.heliBench.left{left:2%}.heliBench.right{right:2%}.heliLamp{position:absolute;top:8%;left:42%;width:16%;height:12px;background:#e2f2db;box-shadow:0 0 30px #e2f2db;border-radius:8px}.heli .movieHeading{position:absolute;top:12%;z-index:2;text-shadow:0 2px 5px black}.heli .movieAgent{margin:0 0 0 44%;z-index:1;width:22%;}.heli .movieAgent img{height:32vh;border-radius:12px}.heli .movieDialogue{position:absolute;bottom:9%}.crash .heliLamp{background:#ff4a25;box-shadow:0 0 35px #ff4a25}.movieBlast{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#fff8c9 0%,#ffbc45 18%,#e95c17 35%,#4b2720 65%,#000 90%);animation:blastFade 1.5s ease-out both}@keyframes blastFade{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1)}65%{opacity:1;filter:brightness(.45)}100%{opacity:1;transform:scale(1.2);filter:brightness(0)}}
+
+/* Mobile touch controls */
+#mobileControls{display:none;position:fixed;inset:0;z-index:35;pointer-events:none;touch-action:none}
+#mobileControls.visible{display:block}
+#mobileStick{position:absolute;left:22px;bottom:28px;width:132px;height:132px;border:2px solid #ffffff88;border-radius:50%;background:#14253688;pointer-events:auto;touch-action:none}
+#mobileStick:after{content:"";position:absolute;inset:38px;border:1px solid #ffffff44;border-radius:50%}
+#mobileKnob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#d8f2ffbb;border:2px solid white;box-shadow:0 2px 10px #0008;pointer-events:none}
+#mobileShoot{position:absolute;right:22px;bottom:34px;width:122px;height:122px;border-radius:50%;padding:0;background:#d43c35e8;border:4px solid #fff;box-shadow:0 4px 18px #000b;font-size:19px;font-weight:800;pointer-events:auto;touch-action:none}
+#mobileHint{position:absolute;right:22px;bottom:250px;color:#fff;background:#0009;border-radius:8px;padding:7px 10px;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none}
+@media(max-width:700px){#hud{top:8px;left:8px}.stat{font-size:13px;margin:4px 0}#minimap{width:105px;height:105px;right:8px;top:8px}#soundBtn{top:122px;right:8px}#mainMenuBtn{top:163px;right:8px}#bottom{font-size:10px;bottom:5px}}
 </style></head>
 <body>
 
@@ -124,6 +134,11 @@ button:hover{background:#087db9}
  <div class="stat" id="weaponHUD">WEAPON: PISTOL</div>
 </div>
 
+<div id="mobileControls" aria-label="Mobile game controls">
+ <div id="mobileStick" aria-label="Movement joystick"><div id="mobileKnob"></div></div>
+ <div id="mobileHint">Drag right side to look</div>
+ <button id="mobileShoot" type="button">SHOOT</button>
+</div>
 <div id="crosshair">+</div>
 <div id="roboBossBar"><div class="boss-name">ROBO YE</div><div id="roboBossTrack"><div id="roboBossFill"></div></div><div id="roboBossText">100 / 100</div></div>
 
@@ -1236,7 +1251,89 @@ canvas.addEventListener("mousedown",e=>{
  if(e.button===0&&active&&locked){mouseFiring=true;shoot();}
 });
 document.addEventListener("mouseup",e=>{if(e.button===0)mouseFiring=false;});
+
 window.addEventListener("blur",()=>{mouseFiring=false;});
+
+// Touch controls appear after the player first touches the game. A physical
+// keyboard key hides them; another touch brings them back.
+const mobileControls=document.getElementById("mobileControls");
+const mobileStick=document.getElementById("mobileStick");
+const mobileKnob=document.getElementById("mobileKnob");
+const mobileShoot=document.getElementById("mobileShoot");
+let mobileControlsActive=false;
+let stickPointer=null, lookPointer=null;
+let stickX=0, stickY=0;
+let lastLookX=0, lastLookY=0;
+function showMobileControls(){
+ mobileControlsActive=true;
+ mobileControls.classList.add("visible");
+}
+function hideMobileControls(){
+ mobileControlsActive=false;
+ mobileControls.classList.remove("visible");
+ keys.w=keys.a=keys.s=keys.d=false;
+ mouseFiring=false;
+ stickPointer=null;lookPointer=null;stickX=stickY=0;
+ mobileKnob.style.transform="translate(0,0)";
+}
+document.addEventListener("touchstart",e=>{
+ if(e.target.closest("#mobileControls"))return;
+ if(e.target===canvas||e.target.closest("#message"))showMobileControls();
+},{passive:true});
+mobileStick.addEventListener("pointerdown",e=>{
+ e.preventDefault();showMobileControls();
+ stickPointer=e.pointerId;mobileStick.setPointerCapture(e.pointerId);
+ updateMobileStick(e);
+});
+mobileStick.addEventListener("pointermove",e=>{
+ if(e.pointerId===stickPointer){e.preventDefault();updateMobileStick(e);}
+});
+function updateMobileStick(e){
+ const r=mobileStick.getBoundingClientRect();
+ const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ const max=43,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;
+ const x=dx*scale,y=dy*scale;
+ mobileKnob.style.transform=`translate(${x}px,${y}px)`;
+ stickX=x/max;stickY=y/max;
+ keys.w=stickY<-.25;keys.s=stickY>.25;
+ keys.a=stickX<-.25;keys.d=stickX>.25;
+}
+function releaseMobileStick(e){
+ if(e.pointerId!==stickPointer)return;
+ stickPointer=null;stickX=stickY=0;
+ keys.w=keys.a=keys.s=keys.d=false;
+ mobileKnob.style.transform="translate(0,0)";
+}
+mobileStick.addEventListener("pointerup",releaseMobileStick);
+mobileStick.addEventListener("pointercancel",releaseMobileStick);
+mobileShoot.addEventListener("pointerdown",e=>{
+ e.preventDefault();showMobileControls();mobileShoot.setPointerCapture(e.pointerId);
+ mouseFiring=true;shoot();
+});
+function stopMobileShoot(){mouseFiring=false;}
+mobileShoot.addEventListener("pointerup",stopMobileShoot);
+mobileShoot.addEventListener("pointercancel",stopMobileShoot);
+mobileShoot.addEventListener("lostpointercapture",stopMobileShoot);
+
+// Drag on the right-hand side of the play area to turn/aim.
+canvas.addEventListener("pointerdown",e=>{
+ if(e.pointerType!=="touch"||e.clientX<window.innerWidth*.38)return;
+ showMobileControls();lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
+});
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="touch"||e.pointerId!==lookPointer||!active||betweenRounds)return;
+ const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;
+ lastLookX=e.clientX;lastLookY=e.clientY;
+ player.angle=normalizeAngle(player.angle+dx*.009);
+ player.pitch=Math.max(-H*.32,Math.min(H*.32,(player.pitch||0)-dy*.55));
+});
+function endMobileLook(e){if(e.pointerId===lookPointer)lookPointer=null;}
+canvas.addEventListener("pointerup",endMobileLook);
+canvas.addEventListener("pointercancel",endMobileLook);
+document.addEventListener("keydown",e=>{
+ if(e.target===document.body||e.target===document.documentElement)hideMobileControls();
+},true);
+
 
 // ---------------- PLAYER SHOOTING ----------------
 
@@ -1295,7 +1392,7 @@ function clearPath(x1,y1,x2,y2){
 }
 
 function shoot(){
- if(!active||betweenRounds||(round===999&&heavenIntro)||parisIntro||!locked||player.reloading||weaponCooldown>0)return;
+ if(!active||betweenRounds||(round===999&&heavenIntro)||parisIntro||(!locked&&!mobileControlsActive)||player.reloading||weaponCooldown>0)return;
  const weapon=weaponCatalog[currentWeapon]||weaponCatalog.pistol;
  weaponCooldown=weapon.rate;
  flash=.08;
@@ -1800,7 +1897,7 @@ function update(dt){
  }
  movePlayer(dt);
  weaponCooldown=Math.max(0,weaponCooldown-dt);
- if(mouseFiring&&locked)shoot();
+ if(mouseFiring&&(locked||mobileControlsActive))shoot();
  updateBots(dt);
  updateBotVoices();
 
