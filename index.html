@@ -99,11 +99,6 @@ button:hover{background:#087db9}
 @keyframes deathRush{0%{transform:scale(.18);opacity:.45;filter:blur(5px)}70%{opacity:1;filter:blur(0)}100%{transform:scale(1);opacity:1;filter:blur(0)}}
 @keyframes wastedAppear{to{opacity:1;transform:scale(1)}}
 @keyframes jumpscareFlash{0%,100%{filter:contrast(1)}50%{filter:contrast(1.7) brightness(1.35)}}
-
-/* Phones: play in landscape; show a clear rotate prompt if the browser cannot lock orientation. */
-@media screen and (max-width:900px) and (orientation:portrait) and (pointer:coarse){
- body::after{content:"ROTATE YOUR PHONE\A TO PLAY KANYE ZOMBIES";white-space:pre;position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:#08131f;color:#fff;font:bold clamp(22px,6vw,34px) Arial,sans-serif;letter-spacing:2px;line-height:1.6;}
-}
 </style>
 <style>#parisPortalScene{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none;background:linear-gradient(0deg,#0009,transparent 35%,transparent 75%,#0008)}#parisPortalScene .gate{position:absolute;left:50%;top:50%;width:min(52vw,70vh);aspect-ratio:1.15;transform:translate(-50%,-50%) scale(.02);border:7px solid #b9edff;border-radius:48%;box-shadow:0 0 22px #fff,0 0 65px #53baff,inset 0 0 25px #a5eaff;overflow:hidden;animation:portalTravel 5s ease-in-out both}#parisPortalScene img{width:100%;height:100%;object-fit:cover}#parisPortalScene .bars{position:absolute;inset:0;border-top:7vh solid black;border-bottom:7vh solid black}#parisPortalScene .destination{position:absolute;bottom:10%;width:100%;text-align:center;color:white;letter-spacing:.35em;font:bold 22px Arial;text-shadow:0 2px 8px black;animation:portalLabel 5s both} @keyframes portalTravel{0%{transform:translate(-50%,-50%) scale(.02);opacity:0}22%,40%{transform:translate(-50%,-50%) scale(1);opacity:1}85%,100%{transform:translate(-50%,-50%) scale(5);opacity:1}}@keyframes portalLabel{0%,12%,85%,100%{opacity:0}25%,65%{opacity:1}}</style><style>#parisPortalScene .guide{position:absolute;left:5%;bottom:8%;width:min(24vw,34vh);z-index:2;animation:guideArrival 5s both}#parisPortalScene .guide img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 25px #83caff88}#parisPortalScene .guideSpeech{background:#101820ed;border:2px solid #b9edff;border-radius:12px;padding:12px;text-align:center;font:bold clamp(14px,2vw,25px) Arial;color:white;margin-bottom:10px;text-shadow:0 2px 4px black}@keyframes guideArrival{0%,12%{opacity:0;transform:translateX(-30px)}23%,58%{opacity:1;transform:translateX(0)}76%,100%{opacity:0;transform:translateX(-35px)}}</style><style>#openingMovie{position:fixed;inset:0;background:#000;color:white;z-index:10000;overflow:hidden;font-family:Arial,sans-serif}#openingMovie .movieContent{position:absolute;inset:7% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:movieFade .7s both}#openingMovie .movieStory{max-width:850px;width:85%;text-align:center;font-size:clamp(18px,3vw,34px);line-height:1.4;animation:storyFade 5s both}#openingMovie.war{background:radial-gradient(ellipse at 50% 20%,#526879,#101b25 60%,#03070a)}.movieHeading{letter-spacing:.3em;font-weight:bold;margin-bottom:3vh}.movieCast{display:flex;gap:2vw;width:90%;justify-content:center}.moviePerson{width:22%;max-width:220px;text-align:center;opacity:.65;transition:opacity .3s,transform .3s}.moviePerson.speaking{opacity:1;transform:translateY(-6px)}.moviePerson img,.movieAgent img{width:100%;height:34vh;object-fit:contain;background:#101820;border:2px solid #738899}.moviePerson b,.movieAgent b{display:block;padding:8px;font-size:clamp(11px,1.5vw,19px)}.movieTable{height:9vh;width:85%;background:linear-gradient(#52616a,#17232b);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.movieDialogue{background:#000b;padding:16px;text-align:center;width:85%;font-size:clamp(16px,2.4vw,28px);min-height:60px}.movieSkip{position:absolute;bottom:2%;right:2%;background:#333;font-size:12px}.heli{background:linear-gradient(90deg,#18232a,#43545b,#18232a)}.movieWindow{position:absolute;inset:8% 12% 25%;border:20px solid #20292e;border-radius:35px;background:linear-gradient(#6a9bb8 55%,#7e8b82 56%,#293b35);box-shadow:inset 0 0 50px #0008}.movieAgent{position:relative;width:24%;max-width:240px;text-align:center;margin:auto 0 0 45%}.heli .movieDialogue{z-index:1}.crash .movieContent{animation:movieCrash 2.5s both}@keyframes movieFade{from{opacity:0}to{opacity:1}}@keyframes storyFade{0%,100%{opacity:0}12%,85%{opacity:1}}@keyframes movieCrash{0%{transform:rotate(0)}35%{transform:rotate(-5deg) translateX(12px)}65%{transform:rotate(8deg) scale(1.1)}100%{transform:rotate(15deg) scale(1.2);opacity:0}}</style><style>
 #openingMovie.heli{background:#11191e}#openingMovie.heli .movieContent{inset:0;overflow:hidden;background:linear-gradient(110deg,#151d23,#45535a 48%,#141b20)}
@@ -117,12 +112,12 @@ button:hover{background:#087db9}
 /* Mobile touch controls */
 #mobileControls{display:none;position:fixed;inset:0;z-index:35;pointer-events:none;touch-action:none}
 #mobileControls.visible{display:block}
-#mobileStick{position:absolute;left:22px;bottom:28px;width:132px;height:132px;border:2px solid #ffffff88;border-radius:50%;background:#14253688;pointer-events:auto;touch-action:none}
+#mobileStick{position:absolute;left:22px;bottom:28px;width:132px;height:132px;border:2px solid #ffffff88;border-radius:50%;background:#14253688;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 #mobileStick:after{content:"";position:absolute;inset:38px;border:1px solid #ffffff44;border-radius:50%}
 #mobileKnob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#d8f2ffbb;border:2px solid white;box-shadow:0 2px 10px #0008;pointer-events:none}
 #mobileShoot{position:absolute;right:22px;bottom:34px;width:122px;height:122px;border-radius:50%;padding:0;background:#d43c35e8;border:4px solid #fff;box-shadow:0 4px 18px #000b;font-size:19px;font-weight:800;pointer-events:auto;touch-action:none;transition:background .15s,filter .15s}
 #mobileShoot.trigger-locked{background:#777!important;color:#ddd;border-color:#aaa;filter:grayscale(1)}
-#mobileTriggerLock{position:absolute;right:18px;bottom:155px;width:54px;height:54px;border-radius:50%;padding:0;display:grid;place-items:center;background:#172532eF;border:3px solid #fff;box-shadow:0 3px 14px #000b;color:white;pointer-events:auto;touch-action:manipulation}
+#mobileTriggerLock{position:absolute;right:56px;bottom:166px;width:54px;height:54px;border-radius:50%;padding:0;display:grid;place-items:center;background:#172532eF;border:3px solid #fff;box-shadow:0 3px 14px #000b;color:white;pointer-events:auto;touch-action:manipulation}
 #mobileTriggerLock svg{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #mobileTriggerLock.trigger-locked{background:#777;border-color:#bbb;color:#eee}
 #mobileHint{position:absolute;right:22px;bottom:250px;color:#fff;background:#0009;border-radius:8px;padding:7px 10px;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none}
@@ -193,7 +188,6 @@ button:hover{background:#087db9}
    <p>Big firepower. Bigger prices. Buy a weapon to unlock and equip it.</p>
    <div id="weaponShopBalance" class="shop-balance">YE POINTS: 0</div>
    <div class="shop-items">
-    <button onclick="buyWeapon('pistol')">PISTOL <span>FREE</span><span class="weapon-desc">Standard sidearm</span><span id="owned-pistol"></span></button>
     <button onclick="buyWeapon('shotgun')">PUMP SHOTGUN <span>200 YE</span><span class="weapon-desc">4-pellet close-range spread</span><span id="owned-shotgun"></span></button>
     <button onclick="buyWeapon('smg')">SUBMACHINE GUN <span>325 YE</span><span class="weapon-desc">Fast automatic fire</span><span id="owned-smg"></span></button>
     <button onclick="buyWeapon('rifle')">ASSAULT RIFLE <span>450 YE</span><span class="weapon-desc">Balanced damage and fire rate</span><span id="owned-rifle"></span></button>
@@ -221,7 +215,7 @@ button:hover{background:#087db9}
  <button onclick="start('standard')">NORMAL MODE</button>
  <button onclick="start('apocalypse',1,true)">APOCALYPSE MODE</button>
  <button onclick="chooseSandboxRound(true)">SANDBOX MODE</button>
- <small>Click the game to capture your mouse once a round begins.</small>
+ <small>Mouse locks automatically during play and unlocks in the shop.</small>
 </div>
 
 <script>
@@ -247,7 +241,7 @@ function renderMainMenu(){
   "<button onclick=\"start('standard')\">NORMAL MODE</button>"+
   "<button onclick=\"start('apocalypse',1,true)\">APOCALYPSE MODE</button>"+
   "<button onclick=\"chooseSandboxRound(true)\">SANDBOX MODE</button>"+
-  "<small>Click the game to capture your mouse once a round begins.</small>";
+  "<small>Mouse locks automatically during play and unlocks in the shop.</small>";
  message.style.display="block";
 }
 
@@ -317,11 +311,18 @@ const weaponCatalog={
  minigun:{name:"MINIGUN",damage:1.7,rate:.065,pellets:1,spread:0},
  raygun:{name:"RAY GUN",damage:13,rate:.2,pellets:1,spread:0}
 };
-const weaponPrices={pistol:0,shotgun:200,smg:325,rifle:450,sniper:500,rpg:700,minigun:1000,raygun:22000};
+const weaponPrices={shotgun:200,smg:325,rifle:450,sniper:500,rpg:700,minigun:1000,raygun:22000};
 let ownedWeapons=new Set(["pistol"]);
 let currentWeapon="pistol";
 let weaponCooldown=0;
 let mouseFiring=false;
+function lockGamePointer(){
+ if(mobileControlsActive||!canvas.requestPointerLock)return;
+ try{
+  const request=canvas.requestPointerLock();
+  if(request&&typeof request.catch==="function")request.catch(()=>{});
+ }catch(error){/* The browser may deny pointer lock; the canvas click can retry. */}
+}
 let audioEnabled=true;
 let audioContext=null;
 let effectsMaster=null;
@@ -334,7 +335,8 @@ let musicStep=0;
 let musicMaster=null;
 const retroNotes=[659,784,988,784,587,659,784,523,440,523,659,784,392,494,587,659];
 const retroBass=[131,131,165,165,110,110,147,147];
-let keys={};
+let keys={}; // Mobile joystick state only.
+let keyboardKeys={}; // Physical keyboard state, kept separate from mobile controls.
 let lastTime=0;
 let flash=0;
 let hitVignette=0;
@@ -733,26 +735,15 @@ function wall(x,y){
  return map[Math.floor(y)]?.[Math.floor(x)]!==0;
 }
 
-// Player collision uses the same map grid as raycasting and the minimap.
-// Keep the collision footprint deliberately small so the camera cannot be
-// stopped by a neighboring tile that is only barely touching its edge.
-function canOccupyPlayer(x,y,radius=.045){
- if(!Number.isFinite(x)||!Number.isFinite(y))return false;
- const minX=Math.floor(x-radius),maxX=Math.floor(x+radius);
- const minY=Math.floor(y-radius),maxY=Math.floor(y+radius);
- for(let ty=minY;ty<=maxY;ty++)for(let tx=minX;tx<=maxX;tx++){
-  // Out-of-map space is solid; in-map cells are solid only when their
-  // actual map value is nonzero (the same rule used by the minimap).
-  if(ty<0||tx<0||ty>=MAPSIZE||tx>=MAPSIZE)return false;
-  const tile=map[ty]?.[tx];
-  if(tile===undefined)return false;
-  if(tile===0)continue;
-  const closestX=Math.max(tx,Math.min(x,tx+1));
-  const closestY=Math.max(ty,Math.min(y,ty+1));
-  const dx=x-closestX,dy=y-closestY;
-  if(dx*dx+dy*dy<radius*radius)return false;
- }
- return true;
+// Circle-vs-grid collision keeps the player fully outside solid Paris
+// building tiles instead of allowing the camera to clip through corners.
+function canOccupyPlayer(x,y,radius=.22){
+ const checks=[
+  [x-radius,y-radius],[x+radius,y-radius],
+  [x-radius,y+radius],[x+radius,y+radius],
+  [x-radius,y],[x+radius,y],[x,y-radius],[x,y+radius]
+ ];
+ return checks.every(([cx,cy])=>!wall(cx,cy));
 }
 
 function spawnBots(){
@@ -895,10 +886,17 @@ function openingMovie(done){
  const lines=['The outbreak is spreading. We need your help.','The entire world is counting on this mission.','Your objective is to stop the Kanye outbreak.','I will take you to the affected zone.'];
  const scene=document.createElement('div'); scene.id='openingMovie'; document.body.appendChild(scene);
  const generation=gameGeneration; let timers=[];
- function later(ms,fn){timers.push(setTimeout(()=>{if(generation===gameGeneration)fn();else scene.remove();},ms));}
- function finish(){timers.forEach(clearTimeout);scene.remove();if(generation===gameGeneration)done();}
- function show(html,cls=''){scene.className=cls;scene.innerHTML='<div class="movieContent">'+html+'</div><button class="movieSkip">SKIP INTRO</button>';scene.querySelector('button').onclick=finish;}
- show('<div class="movieStory">The year is 2039.<br><br>The Kanye virus has ravaged the US and threatens to spread to the rest of the world.<br><br>It’s your duty to save the world.</div>');
+ function later(ms,fn){timers.push(setTimeout(()=>{if(generation===gameGeneration)fn();else{document.removeEventListener("keydown",skipWithKeyboard);scene.remove();}},ms));}
+ function skipWithKeyboard(e){
+  if(e.code==="Enter"){
+   e.preventDefault();
+   finish();
+  }
+ }
+ function finish(){timers.forEach(clearTimeout);document.removeEventListener("keydown",skipWithKeyboard);scene.remove();if(generation===gameGeneration)done();}
+ document.addEventListener("keydown",skipWithKeyboard);
+ function show(html,cls=''){scene.className=cls;scene.innerHTML='<div class="movieContent">'+html+'</div><button class="movieSkip">SKIP INTRO · ENTER</button>';scene.querySelector('button').onclick=finish;}
+ show('<div class="movieStory">The year is 2039.<br><br>The Kanye virus has ravaged the US and threatens to spread to the rest of the world.<br><br>It’s your duty to save the world.<br><br><small>Press ENTER to skip</small></div>');
  later(5000,()=>{show('<div class="movieHeading">THE WAR ROOM · 2039</div><div class="movieCast">'+names.map((n,i)=>'<div class="moviePerson"><img src="'+portraits[i]+'"><b>'+n+'</b></div>').join('')+'</div><div class="movieTable"></div><div class="movieDialogue"></div>','war');
  function speak(i){scene.querySelector('.movieDialogue').textContent=names[i]+': “'+lines[i]+'”';scene.querySelectorAll('.moviePerson').forEach((e,j)=>e.classList.toggle('speaking',i===j));} speak(0);for(let i=1;i<4;i++)later(i*2500,()=>speak(i));});
  later(15000,()=>show(''));
@@ -909,43 +907,7 @@ function openingMovie(done){
 }
 
 let wakingUp=false;
-function wakeOnGround(generation,done){
- wakingUp=true;
- const veil=document.createElement('div');
- veil.style.cssText='position:fixed;inset:0;background:black;z-index:95;pointer-events:none';
- document.body.appendChild(veil);
- const started=performance.now();
- function frame(now){
-  if(generation!==gameGeneration||!active){veil.remove();wakingUp=false;return;}
-  const t=(now-started)/1000;
-  const u=Math.max(0,Math.min(1,(t-1.6)/2.1));
-  const ease=u*u*(3-2*u);
-  player.pitch=-H*.32*(1-ease);
-  veil.style.opacity=String(Math.max(0,1-Math.max(0,t-.35)/1.1));
-  if(t<3.7){requestAnimationFrame(frame);return;}
-  veil.remove();player.pitch=0;wakingUp=false;done();
- }
- requestAnimationFrame(frame);
-}
-function requestPhoneLandscape(){
- // Only request landscape on touch phones; desktop play is unchanged.
- const isPhone=window.matchMedia("(max-width:900px)").matches && (navigator.maxTouchPoints>0 || "ontouchstart" in window);
- if(!isPhone)return;
- const lockLandscape=()=>{
-  try{const lock=screen.orientation&&screen.orientation.lock?screen.orientation.lock("landscape"):null;if(lock&&lock.catch)lock.catch(()=>{});}catch(err){}
- };
- // Most mobile browsers allow orientation locking only after entering fullscreen.
- try{
-  if(document.fullscreenElement){lockLandscape();return;}
-  if(document.documentElement.requestFullscreen){
-   const request=document.documentElement.requestFullscreen();
-   if(request&&request.then)request.then(lockLandscape).catch(lockLandscape);
-   else lockLandscape();
-  }else lockLandscape();
- }catch(err){lockLandscape();}
-}
 function start(mode="standard", chosenRound=1, openInitialShop=false){
- requestPhoneLandscape();
  // Invalidate any previously scheduled game loop before activating this one.
  const thisGeneration=++gameGeneration;
  // Keep updates disabled throughout the round-intro screen. The previous
@@ -959,6 +921,7 @@ function start(mode="standard", chosenRound=1, openInitialShop=false){
  gameMode=mode;
  message.style.display="none";
  active=true;
+ lockGamePointer();
  round=Math.max(1,Math.floor(Number(chosenRound)||1));
  score=0;
  yePoints=mode==="apocalypse"?600:0;
@@ -996,11 +959,13 @@ function start(mode="standard", chosenRound=1, openInitialShop=false){
  if(round===1)openingMovie(()=>{
   if(!active||thisGeneration!==gameGeneration)return;
   setUpRound();
-  wakeOnGround(thisGeneration,beginOpeningRound);
+  beginOpeningRound();
  });else beginOpeningRound();
 }
 
 function chooseSandboxRound(initial=false){
+ document.exitPointerLock?.();
+ mouseFiring=false;
  if(!initial){betweenRounds=true;}
  message.style.display="block";
  message.innerHTML=`<h1>${initial?'SANDBOX MODE':'CHOOSE NEXT ROUND'}</h1>
@@ -1011,6 +976,7 @@ function chooseSandboxRound(initial=false){
 function beginSandboxRound(){
  const chosen=Math.max(1,Math.min(999,Math.floor(Number(document.getElementById('sandboxRoundInput').value)||1)));
  if(!active){start('sandbox',chosen,true);return;}
+ lockGamePointer();
  if((round===49&&chosen===50)||(round===50&&chosen===51)){message.style.display="none";playParisPortal(()=>finishParisAdvance());return;}
  round=chosen;
  message.style.display='none';
@@ -1063,7 +1029,10 @@ function startNextRound(){
  // Stop all Kanye voice/music loops as soon as the last enemy is defeated.
  // The next round's spawn flow calls startBotVoices() after enemies are created.
  stopBotVoices();
- document.exitPointerLock?.();
+ if(gameMode!=="apocalypse"){
+  document.exitPointerLock?.();
+  mouseFiring=false;
+ }
  updateHUD();
  if(round===50){
   playParisPortal(()=>finishParisAdvance());
@@ -1183,6 +1152,7 @@ function buyShopItem(item){
 document.getElementById("shopContinue").addEventListener("click",()=>{
  document.getElementById("kobeShop").style.display="none";
  document.getElementById("shopContinue").textContent="CONTINUE TO NEXT WAVE";
+ lockGamePointer();
  if(sandboxFirstRoundPending){
   sandboxFirstRoundPending=false;
   showRoundIntro(round,()=>{
@@ -1227,7 +1197,7 @@ function equipWeapon(id){
 }
 function buyWeapon(id){
  const price=weaponPrices[id];
- if(price===undefined)return;
+ if(!price)return;
  if(ownedWeapons.has(id)){equipWeapon(id);return;}
  if(gameMode!=="sandbox"&&yePoints<price){
   document.getElementById("weaponShopBalance").textContent="NOT ENOUGH YE POINTS — BALANCE: "+yePoints;
@@ -1271,6 +1241,8 @@ document.addEventListener("pointerlockchange",()=>{
  locked=document.pointerLockElement===canvas;
  // Ignore one initial movement only when pointer lock is acquired.
  ignoreNextMouseMove=locked;
+ // A lost pointer lock must never leave a phantom held-fire state behind.
+ if(!locked)mouseFiring=false;
 });
 
 let ignoreNextMouseMove=false;
@@ -1286,7 +1258,7 @@ document.addEventListener("mousemove",e=>{
 
 document.addEventListener("keydown",e=>{
  if(!(round===999&&heavenIntro)&&e.code==="KeyN"&&(round===50||round===999)&&active&&!betweenRounds&&bots.every(b=>!b.alive)){startNextRound();return;}
- keys[e.key.toLowerCase()]=true;
+ keyboardKeys[e.key.toLowerCase()]=true;
 
  if(e.key.toLowerCase()==="r")reload();
 
@@ -1302,23 +1274,30 @@ document.addEventListener("keydown",e=>{
 });
 
 document.addEventListener("keyup",e=>{
- keys[e.key.toLowerCase()]=false;
+ keyboardKeys[e.key.toLowerCase()]=false;
 });
 
-// Hold-to-fire uses the weapon's own cooldown. Tracking mousedown even while
-// pointer lock is being acquired means a held click continues firing as soon
-// as the browser grants pointer lock; it never bypasses the normal fire rate.
-document.addEventListener("mousedown",e=>{
- if(e.button!==0||!active||betweenRounds)return;
- if(locked||e.target===canvas){
+// Capture the held primary button independently of the canvas event target.
+// The update loop handles the firing cadence, so a held click keeps firing at
+// the weapon's configured rate instead of relying on repeated click events.
+document.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"&&e.button===0&&active&&locked){
   mouseFiring=true;
-  if(locked)shoot();
+  e.preventDefault();
  }
-});
-window.addEventListener("pointerup",e=>{if(e.pointerType==="mouse"&&e.button===0)mouseFiring=false;});
-window.addEventListener("mouseup",e=>{if(e.button===0)mouseFiring=false;});
+},true);
+document.addEventListener("pointerup",e=>{
+ if(e.pointerType==="mouse"&&e.button===0)mouseFiring=false;
+},true);
+document.addEventListener("pointercancel",e=>{
+ if(e.pointerType==="mouse")mouseFiring=false;
+},true);
+document.addEventListener("mouseup",e=>{if(e.button===0)mouseFiring=false;},true);
 
-window.addEventListener("blur",()=>{mouseFiring=false;});
+window.addEventListener("blur",()=>{
+ mouseFiring=false;
+ keyboardKeys={}; // Prevent stuck keys if the browser loses focus before keyup.
+});
 
 // Touch controls appear after the player first touches the game. A physical
 // keyboard key hides them; another touch brings them back.
@@ -1329,10 +1308,8 @@ const mobileShoot=document.getElementById("mobileShoot");
 const mobileTriggerLock=document.getElementById("mobileTriggerLock");
 let mobileControlsActive=false;
 updateTriggerLockUI();
-mobileTriggerLock.addEventListener("pointerdown",e=>{
- e.preventDefault();
- e.stopPropagation();
- showMobileControls();
+mobileTriggerLock.addEventListener("click",e=>{
+ e.preventDefault();showMobileControls();
  triggerLockActive=!triggerLockActive;
  updateTriggerLockUI();
 });
@@ -1356,22 +1333,29 @@ document.addEventListener("touchstart",e=>{
  if(e.target===canvas||e.target.closest("#message"))showMobileControls();
 },{passive:true});
 mobileStick.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"&&e.button!==0)return;
  e.preventDefault();showMobileControls();
- stickPointer=e.pointerId;mobileStick.setPointerCapture(e.pointerId);
+ // Track the joystick pointer at document level as well as capturing it.
+ // This avoids mobile browsers dropping diagonal/up/left drags when the
+ // pointer leaves the circular control during a gesture.
+ if(stickPointer!==null)return;
+ stickPointer=e.pointerId;
+ try{mobileStick.setPointerCapture(e.pointerId);}catch(_err){}
  updateMobileStick(e);
-});
-mobileStick.addEventListener("pointermove",e=>{
- if(e.pointerId===stickPointer){e.preventDefault();updateMobileStick(e);}
-});
+},{passive:false});
 function updateMobileStick(e){
+ if(stickPointer===null||e.pointerId!==stickPointer)return;
  const r=mobileStick.getBoundingClientRect();
  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
- const max=43,dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;
+ const max=Math.max(20,Math.min(r.width,r.height)*.34);
+ const dist=Math.hypot(dx,dy),scale=dist>max?max/dist:1;
  const x=dx*scale,y=dy*scale;
  mobileKnob.style.transform=`translate(${x}px,${y}px)`;
- stickX=x/max;stickY=y/max;
- keys.w=stickY<-.25;keys.s=stickY>.25;
- keys.a=stickX<-.25;keys.d=stickX>.25;
+ stickX=Math.max(-1,Math.min(1,x/max));
+ stickY=Math.max(-1,Math.min(1,y/max));
+ // Screen Y increases downward: up = forward, down = backward.
+ keys.w=stickY<-.22;keys.s=stickY>.22;
+ keys.a=stickX<-.22;keys.d=stickX>.22;
 }
 function releaseMobileStick(e){
  if(e.pointerId!==stickPointer)return;
@@ -1379,8 +1363,17 @@ function releaseMobileStick(e){
  keys.w=keys.a=keys.s=keys.d=false;
  mobileKnob.style.transform="translate(0,0)";
 }
-mobileStick.addEventListener("pointerup",releaseMobileStick);
-mobileStick.addEventListener("pointercancel",releaseMobileStick);
+// Listen on document so the joystick keeps responding even if pointer capture
+// is interrupted by another touch control or a browser-specific touch quirk.
+document.addEventListener("pointermove",e=>{
+ if(e.pointerId===stickPointer){e.preventDefault();updateMobileStick(e);}
+},{passive:false,capture:true});
+document.addEventListener("pointerup",releaseMobileStick,true);
+document.addEventListener("pointercancel",releaseMobileStick,true);
+mobileStick.addEventListener("lostpointercapture",e=>{
+ // A lost capture does not necessarily mean the finger was lifted; the
+ // document-level pointer listeners continue tracking until pointerup.
+});
 mobileShoot.addEventListener("pointerdown",e=>{
  e.preventDefault();showMobileControls();mobileShoot.setPointerCapture(e.pointerId);
  mouseFiring=true;shoot();
@@ -1583,13 +1576,15 @@ function movePlayer(dt){
 
  // Arrow keys turn the camera left and right; WASD remains available for movement.
  const turnSpeed=2.5;
- if(keys.arrowleft)player.angle=normalizeAngle(player.angle-turnSpeed*dt);
- if(keys.arrowright)player.angle=normalizeAngle(player.angle+turnSpeed*dt);
+ if(keyboardKeys.arrowleft)player.angle=normalizeAngle(player.angle-turnSpeed*dt);
+ if(keyboardKeys.arrowright)player.angle=normalizeAngle(player.angle+turnSpeed*dt);
 
- if(keys.w||keys.arrowup)forward++;
- if(keys.s||keys.arrowdown)forward--;
- if(keys.a)side--;
- if(keys.d)side++;
+ // Combine independent keyboard and mobile inputs so switching input methods
+ // cannot erase a physically held key.
+ if(keyboardKeys.w||keyboardKeys.arrowup||keys.w)forward++;
+ if(keyboardKeys.s||keyboardKeys.arrowdown||keys.s)forward--;
+ if(keyboardKeys.a||keys.a)side--;
+ if(keyboardKeys.d||keys.d)side++;
 
  const length=Math.hypot(forward,side);
 
@@ -1606,16 +1601,10 @@ function movePlayer(dt){
  const dy=(Math.sin(player.angle)*forward+
   Math.cos(player.angle)*side)*speed;
 
- // Sweep movement in short increments so the player's collision circle
- // cannot snag on a tile corner or tunnel through a wall at low frame rates.
- const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/.035));
- const stepX=dx/steps,stepY=dy/steps;
- for(let i=0;i<steps;i++){
-  const nextX=player.x+stepX;
-  if(canOccupyPlayer(nextX,player.y))player.x=nextX;
-  const nextY=player.y+stepY;
-  if(canOccupyPlayer(player.x,nextY))player.y=nextY;
- }
+ const nextX=player.x+dx;
+ if(canOccupyPlayer(nextX,player.y))player.x=nextX;
+ const nextY=player.y+dy;
+ if(canOccupyPlayer(player.x,nextY))player.y=nextY;
 }
 
 // ---------------- CPU MOVEMENT AND SHOOTING ----------------
@@ -1978,7 +1967,7 @@ function update(dt){
  }
  movePlayer(dt);
  weaponCooldown=Math.max(0,weaponCooldown-dt);
- if(triggerLockActive||mouseFiring)shoot();
+ if(triggerLockActive||(mouseFiring&&(locked||mobileControlsActive)))shoot();
  updateBots(dt);
  updateBotVoices();
 
@@ -2063,9 +2052,8 @@ function drawParisSky(horizon){
  ctx.drawImage(parisSkyCanvas,start,0,sw,sh,0,0,W,Math.ceil(horizon));
 }
 
-// Project fixed world-space points into the camera. Ceiling panels and lights
-// are attached to the laboratory map, so turning or walking changes their view
-// naturally instead of making the ceiling graphics stick to the screen.
+// Project fixed world-space points into the camera. Remaining ceiling fixtures
+// are attached to the laboratory map and move naturally with the camera.
 function projectLabPoint(wx,wy,wz,horizon){
  const dx=wx-player.x,dy=wy-player.y;
  const forward=dx*Math.cos(player.angle)+dy*Math.sin(player.angle);
@@ -2079,8 +2067,8 @@ function drawLabCeiling(horizon){
  ctx.save();
  ctx.beginPath();ctx.rect(0,0,W,Math.max(0,horizon));ctx.clip();
  const ceilingZ=3.05;
- // The ceiling grid was removed because its perspective strokes could
- // leak through walls and appear as stray lines in the sky.
+ // Keep the laboratory ceiling clean: the old perspective grid produced
+ // faint tile-like shapes in the upper view when the player looked up.
  // Fixed fluorescent fixtures mounted between ceiling beams.
  ctx.shadowColor='#65eaff';ctx.shadowBlur=17;
  for(let x=4;x<=28;x+=4)for(let y=4;y<=28;y+=4){
@@ -2356,6 +2344,10 @@ function drawWorld(){
    ctx.fillRect(x,top+wallHeight*.65,1,Math.max(1,wallHeight*.012));
   }
 
+  // Keep wall-detail overlays below the horizon. Without this clip, distant
+  // wall textures can project above the horizon and resemble floating tiles.
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,horizon,W,Math.max(0,H-horizon));ctx.clip();
   // Horizontal mortar courses and staggered vertical joints give the walls
   // the appearance of rough-cut stone blocks inside a medieval tower.
   const wallV=(top*-1+H*.5)/(Math.max(1,wallHeight));
@@ -2375,6 +2367,7 @@ function drawWorld(){
    ctx.fillStyle="rgba(210,218,222,.08)";
    ctx.fillRect(x,top+wallHeight*.2,1,wallHeight*.22);
   }
+  ctx.restore();
  }
 
  // Lantern-like amber pools of light with a restrained irregular flicker.
@@ -2406,6 +2399,7 @@ miniYeImg.src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEh
 // ---------------- SQUARE KANYE CPU PICTURES ----------------
 
 function drawBots(){
+ if(!active)return;
  const visible=bots.filter(b=>b.alive).map(bot=>{
   const dx=bot.x-player.x;
   const dy=bot.y-player.y;
@@ -2914,7 +2908,7 @@ function gameLoop(time,generation){
 // Initial scene
 renderMainMenu();
 makeMap();
-spawnBots();
+bots=[];
 draw();
 
 </script>
