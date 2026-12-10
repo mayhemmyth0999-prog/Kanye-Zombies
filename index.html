@@ -99,6 +99,11 @@ button:hover{background:#087db9}
 @keyframes deathRush{0%{transform:scale(.18);opacity:.45;filter:blur(5px)}70%{opacity:1;filter:blur(0)}100%{transform:scale(1);opacity:1;filter:blur(0)}}
 @keyframes wastedAppear{to{opacity:1;transform:scale(1)}}
 @keyframes jumpscareFlash{0%,100%{filter:contrast(1)}50%{filter:contrast(1.7) brightness(1.35)}}
+
+/* Phones: play in landscape; show a clear rotate prompt if the browser cannot lock orientation. */
+@media screen and (max-width:900px) and (orientation:portrait) and (pointer:coarse){
+ body::after{content:"ROTATE YOUR PHONE\A TO PLAY KANYE ZOMBIES";white-space:pre;position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:#08131f;color:#fff;font:bold clamp(22px,6vw,34px) Arial,sans-serif;letter-spacing:2px;line-height:1.6;}
+}
 </style>
 <style>#parisPortalScene{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none;background:linear-gradient(0deg,#0009,transparent 35%,transparent 75%,#0008)}#parisPortalScene .gate{position:absolute;left:50%;top:50%;width:min(52vw,70vh);aspect-ratio:1.15;transform:translate(-50%,-50%) scale(.02);border:7px solid #b9edff;border-radius:48%;box-shadow:0 0 22px #fff,0 0 65px #53baff,inset 0 0 25px #a5eaff;overflow:hidden;animation:portalTravel 5s ease-in-out both}#parisPortalScene img{width:100%;height:100%;object-fit:cover}#parisPortalScene .bars{position:absolute;inset:0;border-top:7vh solid black;border-bottom:7vh solid black}#parisPortalScene .destination{position:absolute;bottom:10%;width:100%;text-align:center;color:white;letter-spacing:.35em;font:bold 22px Arial;text-shadow:0 2px 8px black;animation:portalLabel 5s both} @keyframes portalTravel{0%{transform:translate(-50%,-50%) scale(.02);opacity:0}22%,40%{transform:translate(-50%,-50%) scale(1);opacity:1}85%,100%{transform:translate(-50%,-50%) scale(5);opacity:1}}@keyframes portalLabel{0%,12%,85%,100%{opacity:0}25%,65%{opacity:1}}</style><style>#parisPortalScene .guide{position:absolute;left:5%;bottom:8%;width:min(24vw,34vh);z-index:2;animation:guideArrival 5s both}#parisPortalScene .guide img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 25px #83caff88}#parisPortalScene .guideSpeech{background:#101820ed;border:2px solid #b9edff;border-radius:12px;padding:12px;text-align:center;font:bold clamp(14px,2vw,25px) Arial;color:white;margin-bottom:10px;text-shadow:0 2px 4px black}@keyframes guideArrival{0%,12%{opacity:0;transform:translateX(-30px)}23%,58%{opacity:1;transform:translateX(0)}76%,100%{opacity:0;transform:translateX(-35px)}}</style><style>#openingMovie{position:fixed;inset:0;background:#000;color:white;z-index:10000;overflow:hidden;font-family:Arial,sans-serif}#openingMovie .movieContent{position:absolute;inset:7% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:movieFade .7s both}#openingMovie .movieStory{max-width:850px;width:85%;text-align:center;font-size:clamp(18px,3vw,34px);line-height:1.4;animation:storyFade 5s both}#openingMovie.war{background:radial-gradient(ellipse at 50% 20%,#526879,#101b25 60%,#03070a)}.movieHeading{letter-spacing:.3em;font-weight:bold;margin-bottom:3vh}.movieCast{display:flex;gap:2vw;width:90%;justify-content:center}.moviePerson{width:22%;max-width:220px;text-align:center;opacity:.65;transition:opacity .3s,transform .3s}.moviePerson.speaking{opacity:1;transform:translateY(-6px)}.moviePerson img,.movieAgent img{width:100%;height:34vh;object-fit:contain;background:#101820;border:2px solid #738899}.moviePerson b,.movieAgent b{display:block;padding:8px;font-size:clamp(11px,1.5vw,19px)}.movieTable{height:9vh;width:85%;background:linear-gradient(#52616a,#17232b);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.movieDialogue{background:#000b;padding:16px;text-align:center;width:85%;font-size:clamp(16px,2.4vw,28px);min-height:60px}.movieSkip{position:absolute;bottom:2%;right:2%;background:#333;font-size:12px}.heli{background:linear-gradient(90deg,#18232a,#43545b,#18232a)}.movieWindow{position:absolute;inset:8% 12% 25%;border:20px solid #20292e;border-radius:35px;background:linear-gradient(#6a9bb8 55%,#7e8b82 56%,#293b35);box-shadow:inset 0 0 50px #0008}.movieAgent{position:relative;width:24%;max-width:240px;text-align:center;margin:auto 0 0 45%}.heli .movieDialogue{z-index:1}.crash .movieContent{animation:movieCrash 2.5s both}@keyframes movieFade{from{opacity:0}to{opacity:1}}@keyframes storyFade{0%,100%{opacity:0}12%,85%{opacity:1}}@keyframes movieCrash{0%{transform:rotate(0)}35%{transform:rotate(-5deg) translateX(12px)}65%{transform:rotate(8deg) scale(1.1)}100%{transform:rotate(15deg) scale(1.2);opacity:0}}</style><style>
 #openingMovie.heli{background:#11191e}#openingMovie.heli .movieContent{inset:0;overflow:hidden;background:linear-gradient(110deg,#151d23,#45535a 48%,#141b20)}
@@ -115,9 +120,11 @@ button:hover{background:#087db9}
 #mobileStick{position:absolute;left:22px;bottom:28px;width:132px;height:132px;border:2px solid #ffffff88;border-radius:50%;background:#14253688;pointer-events:auto;touch-action:none}
 #mobileStick:after{content:"";position:absolute;inset:38px;border:1px solid #ffffff44;border-radius:50%}
 #mobileKnob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#d8f2ffbb;border:2px solid white;box-shadow:0 2px 10px #0008;pointer-events:none}
-#mobileShoot{position:absolute;right:22px;bottom:34px;width:122px;height:122px;border-radius:50%;padding:0;background:#d43c35e8;border:4px solid #fff;box-shadow:0 4px 18px #000b;font-size:19px;font-weight:800;pointer-events:auto;touch-action:none}
-#mobileLock{position:absolute;right:22px;bottom:166px;width:122px;height:42px;border-radius:10px;padding:0 8px;background:#246b42eF;border:2px solid #fff;color:#fff;box-shadow:0 3px 12px #000b;font-size:13px;font-weight:800;pointer-events:auto;touch-action:manipulation}
-#mobileLock.isLocked{background:#8b3030ef}
+#mobileShoot{position:absolute;right:22px;bottom:34px;width:122px;height:122px;border-radius:50%;padding:0;background:#d43c35e8;border:4px solid #fff;box-shadow:0 4px 18px #000b;font-size:19px;font-weight:800;pointer-events:auto;touch-action:none;transition:background .15s,filter .15s}
+#mobileShoot.trigger-locked{background:#777!important;color:#ddd;border-color:#aaa;filter:grayscale(1)}
+#mobileTriggerLock{position:absolute;right:18px;bottom:155px;width:54px;height:54px;border-radius:50%;padding:0;display:grid;place-items:center;background:#172532eF;border:3px solid #fff;box-shadow:0 3px 14px #000b;color:white;pointer-events:auto;touch-action:manipulation}
+#mobileTriggerLock svg{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#mobileTriggerLock.trigger-locked{background:#777;border-color:#bbb;color:#eee}
 #mobileHint{position:absolute;right:22px;bottom:250px;color:#fff;background:#0009;border-radius:8px;padding:7px 10px;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none}
 @media(max-width:700px){#hud{top:8px;left:8px}.stat{font-size:13px;margin:4px 0}#minimap{width:105px;height:105px;right:8px;top:8px}#soundBtn{top:122px;right:8px}#mainMenuBtn{top:163px;right:8px}#bottom{font-size:10px;bottom:5px}}
 </style></head>
@@ -139,7 +146,7 @@ button:hover{background:#087db9}
 <div id="mobileControls" aria-label="Mobile game controls">
  <div id="mobileStick" aria-label="Movement joystick"><div id="mobileKnob"></div></div>
  <div id="mobileHint">Drag right side to look</div>
- <button id="mobileLock" type="button" aria-pressed="false">UNLOCKED</button>
+ <button id="mobileTriggerLock" type="button" aria-label="Enable trigger lock" title="Trigger lock" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></button>
  <button id="mobileShoot" type="button">SHOOT</button>
 </div>
 <div id="crosshair">+</div>
@@ -186,6 +193,7 @@ button:hover{background:#087db9}
    <p>Big firepower. Bigger prices. Buy a weapon to unlock and equip it.</p>
    <div id="weaponShopBalance" class="shop-balance">YE POINTS: 0</div>
    <div class="shop-items">
+    <button onclick="buyWeapon('pistol')">PISTOL <span>FREE</span><span class="weapon-desc">Standard sidearm</span><span id="owned-pistol"></span></button>
     <button onclick="buyWeapon('shotgun')">PUMP SHOTGUN <span>200 YE</span><span class="weapon-desc">4-pellet close-range spread</span><span id="owned-shotgun"></span></button>
     <button onclick="buyWeapon('smg')">SUBMACHINE GUN <span>325 YE</span><span class="weapon-desc">Fast automatic fire</span><span id="owned-smg"></span></button>
     <button onclick="buyWeapon('rifle')">ASSAULT RIFLE <span>450 YE</span><span class="weapon-desc">Balanced damage and fire rate</span><span id="owned-rifle"></span></button>
@@ -279,6 +287,20 @@ let active=false;
 // can never run after returning to the menu and starting another game.
 let gameGeneration=0;
 let locked=false;
+ let triggerLockActive=false;
+ function updateTriggerLockUI(){
+  const lockButton=document.getElementById("mobileTriggerLock");
+  const shootButton=document.getElementById("mobileShoot");
+  if(lockButton){
+   lockButton.classList.toggle("trigger-locked",triggerLockActive);
+   lockButton.setAttribute("aria-pressed",String(triggerLockActive));
+   lockButton.setAttribute("aria-label",triggerLockActive?"Disable trigger lock":"Enable trigger lock");
+   lockButton.innerHTML=triggerLockActive
+    ?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 7.2-2.4"></path><path d="M3 3l18 18"></path></svg>'
+    :'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
+  }
+  if(shootButton)shootButton.classList.toggle("trigger-locked",triggerLockActive);
+ }
 let betweenRounds=false;
 let parisIntro=null;
 let heavenIntro=null;
@@ -295,7 +317,7 @@ const weaponCatalog={
  minigun:{name:"MINIGUN",damage:1.7,rate:.065,pellets:1,spread:0},
  raygun:{name:"RAY GUN",damage:13,rate:.2,pellets:1,spread:0}
 };
-const weaponPrices={shotgun:200,smg:325,rifle:450,sniper:500,rpg:700,minigun:1000,raygun:22000};
+const weaponPrices={pistol:0,shotgun:200,smg:325,rifle:450,sniper:500,rpg:700,minigun:1000,raygun:22000};
 let ownedWeapons=new Set(["pistol"]);
 let currentWeapon="pistol";
 let weaponCooldown=0;
@@ -711,15 +733,26 @@ function wall(x,y){
  return map[Math.floor(y)]?.[Math.floor(x)]!==0;
 }
 
-// Circle-vs-grid collision keeps the player fully outside solid Paris
-// building tiles instead of allowing the camera to clip through corners.
-function canOccupyPlayer(x,y,radius=.22){
- const checks=[
-  [x-radius,y-radius],[x+radius,y-radius],
-  [x-radius,y+radius],[x+radius,y+radius],
-  [x-radius,y],[x+radius,y],[x,y-radius],[x,y+radius]
- ];
- return checks.every(([cx,cy])=>!wall(cx,cy));
+// Player collision uses the same map grid as raycasting and the minimap.
+// Keep the collision footprint deliberately small so the camera cannot be
+// stopped by a neighboring tile that is only barely touching its edge.
+function canOccupyPlayer(x,y,radius=.045){
+ if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+ const minX=Math.floor(x-radius),maxX=Math.floor(x+radius);
+ const minY=Math.floor(y-radius),maxY=Math.floor(y+radius);
+ for(let ty=minY;ty<=maxY;ty++)for(let tx=minX;tx<=maxX;tx++){
+  // Out-of-map space is solid; in-map cells are solid only when their
+  // actual map value is nonzero (the same rule used by the minimap).
+  if(ty<0||tx<0||ty>=MAPSIZE||tx>=MAPSIZE)return false;
+  const tile=map[ty]?.[tx];
+  if(tile===undefined)return false;
+  if(tile===0)continue;
+  const closestX=Math.max(tx,Math.min(x,tx+1));
+  const closestY=Math.max(ty,Math.min(y,ty+1));
+  const dx=x-closestX,dy=y-closestY;
+  if(dx*dx+dy*dy<radius*radius)return false;
+ }
+ return true;
 }
 
 function spawnBots(){
@@ -894,7 +927,25 @@ function wakeOnGround(generation,done){
  }
  requestAnimationFrame(frame);
 }
+function requestPhoneLandscape(){
+ // Only request landscape on touch phones; desktop play is unchanged.
+ const isPhone=window.matchMedia("(max-width:900px)").matches && (navigator.maxTouchPoints>0 || "ontouchstart" in window);
+ if(!isPhone)return;
+ const lockLandscape=()=>{
+  try{const lock=screen.orientation&&screen.orientation.lock?screen.orientation.lock("landscape"):null;if(lock&&lock.catch)lock.catch(()=>{});}catch(err){}
+ };
+ // Most mobile browsers allow orientation locking only after entering fullscreen.
+ try{
+  if(document.fullscreenElement){lockLandscape();return;}
+  if(document.documentElement.requestFullscreen){
+   const request=document.documentElement.requestFullscreen();
+   if(request&&request.then)request.then(lockLandscape).catch(lockLandscape);
+   else lockLandscape();
+  }else lockLandscape();
+ }catch(err){lockLandscape();}
+}
 function start(mode="standard", chosenRound=1, openInitialShop=false){
+ requestPhoneLandscape();
  // Invalidate any previously scheduled game loop before activating this one.
  const thisGeneration=++gameGeneration;
  // Keep updates disabled throughout the round-intro screen. The previous
@@ -1176,7 +1227,7 @@ function equipWeapon(id){
 }
 function buyWeapon(id){
  const price=weaponPrices[id];
- if(!price)return;
+ if(price===undefined)return;
  if(ownedWeapons.has(id)){equipWeapon(id);return;}
  if(gameMode!=="sandbox"&&yePoints<price){
   document.getElementById("weaponShopBalance").textContent="NOT ENOUGH YE POINTS — BALANCE: "+yePoints;
@@ -1245,8 +1296,8 @@ document.addEventListener("keydown",e=>{
 
  if(e.code==="Space"&&!e.repeat){
   e.preventDefault();
-  if(locked)document.exitPointerLock?.();
-  else if(active&&!betweenRounds&&canvas.requestPointerLock)canvas.requestPointerLock();
+  triggerLockActive=!triggerLockActive;
+  updateTriggerLockUI();
  }
 });
 
@@ -1254,10 +1305,18 @@ document.addEventListener("keyup",e=>{
  keys[e.key.toLowerCase()]=false;
 });
 
-canvas.addEventListener("mousedown",e=>{
- if(e.button===0&&active&&locked){mouseFiring=true;shoot();}
+// Hold-to-fire uses the weapon's own cooldown. Tracking mousedown even while
+// pointer lock is being acquired means a held click continues firing as soon
+// as the browser grants pointer lock; it never bypasses the normal fire rate.
+document.addEventListener("mousedown",e=>{
+ if(e.button!==0||!active||betweenRounds)return;
+ if(locked||e.target===canvas){
+  mouseFiring=true;
+  if(locked)shoot();
+ }
 });
-document.addEventListener("mouseup",e=>{if(e.button===0)mouseFiring=false;});
+window.addEventListener("pointerup",e=>{if(e.pointerType==="mouse"&&e.button===0)mouseFiring=false;});
+window.addEventListener("mouseup",e=>{if(e.button===0)mouseFiring=false;});
 
 window.addEventListener("blur",()=>{mouseFiring=false;});
 
@@ -1267,25 +1326,19 @@ const mobileControls=document.getElementById("mobileControls");
 const mobileStick=document.getElementById("mobileStick");
 const mobileKnob=document.getElementById("mobileKnob");
 const mobileShoot=document.getElementById("mobileShoot");
-const mobileLock=document.getElementById("mobileLock");
+const mobileTriggerLock=document.getElementById("mobileTriggerLock");
 let mobileControlsActive=false;
-let mobileAimLocked=false;
+updateTriggerLockUI();
+mobileTriggerLock.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ showMobileControls();
+ triggerLockActive=!triggerLockActive;
+ updateTriggerLockUI();
+});
 let stickPointer=null, lookPointer=null;
 let stickX=0, stickY=0;
 let lastLookX=0, lastLookY=0;
-function updateMobileLockButton(){
- mobileLock.textContent=mobileAimLocked?"LOCKED":"UNLOCKED";
- mobileLock.classList.toggle("isLocked",mobileAimLocked);
- mobileLock.setAttribute("aria-pressed",String(mobileAimLocked));
-}
-mobileLock.addEventListener("click",e=>{
- e.preventDefault();
- showMobileControls();
- mobileAimLocked=!mobileAimLocked;
- if(mobileAimLocked&&lookPointer!==null){lookPointer=null;}
- updateMobileLockButton();
-});
-updateMobileLockButton();
 function showMobileControls(){
  mobileControlsActive=true;
  mobileControls.classList.add("visible");
@@ -1339,7 +1392,7 @@ mobileShoot.addEventListener("lostpointercapture",stopMobileShoot);
 
 // Drag on the right-hand side of the play area to turn/aim.
 canvas.addEventListener("pointerdown",e=>{
- if(e.pointerType!=="touch"||e.clientX<window.innerWidth*.38||mobileAimLocked)return;
+ if(e.pointerType!=="touch"||e.clientX<window.innerWidth*.38)return;
  showMobileControls();lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
 });
 canvas.addEventListener("pointermove",e=>{
@@ -1414,7 +1467,7 @@ function clearPath(x1,y1,x2,y2){
 }
 
 function shoot(){
- if(!active||betweenRounds||(round===999&&heavenIntro)||parisIntro||(!locked&&!mobileControlsActive)||player.reloading||weaponCooldown>0)return;
+ if(!active||betweenRounds||(round===999&&heavenIntro)||parisIntro||(!locked&&!mobileControlsActive&&!triggerLockActive)||player.reloading||weaponCooldown>0)return;
  const weapon=weaponCatalog[currentWeapon]||weaponCatalog.pistol;
  weaponCooldown=weapon.rate;
  flash=.08;
@@ -1553,10 +1606,16 @@ function movePlayer(dt){
  const dy=(Math.sin(player.angle)*forward+
   Math.cos(player.angle)*side)*speed;
 
- const nextX=player.x+dx;
- if(canOccupyPlayer(nextX,player.y))player.x=nextX;
- const nextY=player.y+dy;
- if(canOccupyPlayer(player.x,nextY))player.y=nextY;
+ // Sweep movement in short increments so the player's collision circle
+ // cannot snag on a tile corner or tunnel through a wall at low frame rates.
+ const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/.035));
+ const stepX=dx/steps,stepY=dy/steps;
+ for(let i=0;i<steps;i++){
+  const nextX=player.x+stepX;
+  if(canOccupyPlayer(nextX,player.y))player.x=nextX;
+  const nextY=player.y+stepY;
+  if(canOccupyPlayer(player.x,nextY))player.y=nextY;
+ }
 }
 
 // ---------------- CPU MOVEMENT AND SHOOTING ----------------
@@ -1919,7 +1978,7 @@ function update(dt){
  }
  movePlayer(dt);
  weaponCooldown=Math.max(0,weaponCooldown-dt);
- if(mouseFiring&&(locked||mobileControlsActive))shoot();
+ if(triggerLockActive||mouseFiring)shoot();
  updateBots(dt);
  updateBotVoices();
 
@@ -2020,22 +2079,8 @@ function drawLabCeiling(horizon){
  ctx.save();
  ctx.beginPath();ctx.rect(0,0,W,Math.max(0,horizon));ctx.clip();
  const ceilingZ=3.05;
- // Structural ceiling grid follows world coordinates across the whole map.
- ctx.lineWidth=1.5;
- for(let x=1;x<MAPSIZE-1;x++){
-  const a=projectLabPoint(x,1,ceilingZ,horizon),b=projectLabPoint(x,MAPSIZE-1,ceilingZ,horizon);
-  if(a.depth<.1||b.depth<.1)continue;
-  ctx.strokeStyle=x%2?'rgba(105,175,194,.42)':'rgba(8,23,33,.72)';
-  ctx.lineWidth=x%2?1:3;
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
- }
- for(let y=1;y<MAPSIZE-1;y++){
-  const a=projectLabPoint(1,y,ceilingZ,horizon),b=projectLabPoint(MAPSIZE-1,y,ceilingZ,horizon);
-  if(a.depth<.1||b.depth<.1)continue;
-  ctx.strokeStyle=y%2?'rgba(8,23,33,.72)':'rgba(105,175,194,.35)';
-  ctx.lineWidth=y%2?3:1;
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
- }
+ // The ceiling grid was removed because its perspective strokes could
+ // leak through walls and appear as stray lines in the sky.
  // Fixed fluorescent fixtures mounted between ceiling beams.
  ctx.shadowColor='#65eaff';ctx.shadowBlur=17;
  for(let x=4;x<=28;x+=4)for(let y=4;y<=28;y+=4){
